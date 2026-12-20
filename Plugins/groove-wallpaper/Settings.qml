@@ -17,7 +17,9 @@ ColumnLayout {
 
   Groove {
     Layout.fillWidth: true
-    Layout.preferredHeight: width * 9 / 16
+    // Keep the preview independent of the popup's scrollbar and available width.
+    implicitWidth: 320 * Style.uiScaleRatio
+    implicitHeight: 180 * Style.uiScaleRatio
     speed: root.editSpeed
     brightness: root.editBrightness
     zoom: root.editZoom
