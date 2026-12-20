@@ -2,9 +2,9 @@
 
 ![Groove Wallpaper at the start of its animation](preview.png)
 
-Groove draws a full-screen animation of liquid light. Cobalt and crimson folds
-move through bands of gold, violet and pink. The GPU generates every frame
-without an input image or video.
+Groove draws a full-screen black-and-white animation. Silver reflections flow
+over dark folds like light across satin. The GPU generates every frame without
+an input image or video.
 
 ## Usage
 
