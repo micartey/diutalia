@@ -23,6 +23,18 @@ For sharp highlights like the preview, set desktop wallpaper blur to zero.
 Disabling Groove restores Diutalia's selected wallpaper. That selection still
 supplies colors for wallpaper-based themes.
 
+## Optional GPU savings
+
+Both settings are off by default and apply only to the desktop.
+
+- **Pause when covered** freezes each monitor independently and resumes from
+  the same frame. On Hyprland, visible window bounds must cover at least 80%
+  of that monitor, allowing for tiling gaps and bars. Overlaps count once.
+  Other compositors use fullscreen or maximized windows reported by Wayland.
+- **Half resolution with blur** halves both dimensions of the shader texture
+  before desktop blur, shading 75% fewer pixels. Output stays full size.
+  Turning off desktop blur restores native resolution automatically.
+
 ## Shader
 
 The plugin requires a GPU-backed Qt Quick renderer. Both Qt 6 shaders share

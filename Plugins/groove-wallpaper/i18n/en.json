@@ -14,6 +14,14 @@
       "description": "Set to 0× to freeze the wallpaper on the current frame."
     },
     "brightness": { "label": "Brightness" },
-    "zoom": { "label": "Zoom" }
+    "zoom": { "label": "Zoom" },
+    "pauseWhenCovered": {
+      "label": "Pause when covered",
+      "description": "Pause each monitor independently when windows cover most of its desktop."
+    },
+    "halfResolutionWhenBlurred": {
+      "label": "Half resolution with blur",
+      "description": "Render a quarter of the shader pixels when desktop blur is on."
+    }
   }
 }

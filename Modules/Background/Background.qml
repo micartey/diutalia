@@ -205,8 +205,11 @@ Variants {
         anchors.fill: parent
         active: true
 
+        // Reuse the blur layer's render target instead of adding another pass.
+        readonly property bool halfResolution: layer.enabled && !!item?.halfResolutionWhenBlurred
         layer.enabled: Settings.data.wallpaper.desktopBlur > 0 && !PowerProfileService.diutaliaPerformanceMode
-        layer.smooth: false
+        layer.textureSize: halfResolution ? Qt.size(Math.ceil(width * Screen.devicePixelRatio / 2), Math.ceil(height * Screen.devicePixelRatio / 2)) : Qt.size(0, 0)
+        layer.smooth: halfResolution
         layer.effect: MultiEffect {
           blurEnabled: true
           blur: Settings.data.wallpaper.desktopBlur

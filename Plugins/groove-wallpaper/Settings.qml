@@ -14,6 +14,8 @@ ColumnLayout {
   property real editSpeed: cfg.speed ?? defaults.speed ?? 1
   property real editBrightness: cfg.brightness ?? defaults.brightness ?? 1
   property real editZoom: cfg.zoom ?? defaults.zoom ?? 1
+  property bool editPauseWhenCovered: cfg.pauseWhenCovered ?? defaults.pauseWhenCovered ?? false
+  property bool editHalfResolutionWhenBlurred: cfg.halfResolutionWhenBlurred ?? defaults.halfResolutionWhenBlurred ?? false
 
   spacing: Style.marginL
 
@@ -70,6 +72,20 @@ ColumnLayout {
     onMoved: value => root.editZoom = value
   }
 
+  NToggle {
+    label: pluginApi?.tr("settings.pauseWhenCovered.label")
+    description: pluginApi?.tr("settings.pauseWhenCovered.description")
+    checked: root.editPauseWhenCovered
+    onToggled: checked => root.editPauseWhenCovered = checked
+  }
+
+  NToggle {
+    label: pluginApi?.tr("settings.halfResolutionWhenBlurred.label")
+    description: pluginApi?.tr("settings.halfResolutionWhenBlurred.description")
+    checked: root.editHalfResolutionWhenBlurred
+    onToggled: checked => root.editHalfResolutionWhenBlurred = checked
+  }
+
   function saveSettings() {
     if (!pluginApi)
       return;
@@ -77,6 +93,8 @@ ColumnLayout {
     pluginApi.pluginSettings.speed = editSpeed;
     pluginApi.pluginSettings.brightness = editBrightness;
     pluginApi.pluginSettings.zoom = editZoom;
+    pluginApi.pluginSettings.pauseWhenCovered = editPauseWhenCovered;
+    pluginApi.pluginSettings.halfResolutionWhenBlurred = editHalfResolutionWhenBlurred;
     pluginApi.saveSettings();
   }
 }
