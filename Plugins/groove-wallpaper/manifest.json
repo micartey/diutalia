@@ -1,12 +1,12 @@
 {
   "id": "groove-wallpaper",
   "name": "Groove Wallpaper",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "minDiutaliaVersion": "4.7.7",
   "author": "Diutalia Contributors",
   "license": "MIT",
   "repository": "https://github.com/micartey/diutalia",
-  "description": "A black-and-white animation of liquid folds with silver highlights and deep shadows.",
+  "description": "Animated liquid folds with a choice of monochrome and colored shaders.",
   "tags": ["Desktop"],
   "entryPoints": {
     "main": "Main.qml",
@@ -15,6 +15,7 @@
   "dependencies": { "plugins": [] },
   "metadata": {
     "defaultSettings": {
+      "shader": "mono",
       "speed": 1,
       "brightness": 1,
       "zoom": 1

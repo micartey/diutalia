@@ -23,6 +23,7 @@ Item {
     id: wallpaper
 
     Groove {
+      shaderPreset: plugin.cfg.shader ?? plugin.defaults.shader ?? "mono"
       speed: plugin.paused ? 0 : Math.max(0, Math.min(3, plugin.cfg.speed ?? plugin.defaults.speed ?? 1))
       brightness: Math.max(0.1, Math.min(1.5, plugin.cfg.brightness ?? plugin.defaults.brightness ?? 1))
       zoom: Math.max(0.7, Math.min(2, plugin.cfg.zoom ?? plugin.defaults.zoom ?? 1))

@@ -1,5 +1,14 @@
 {
   "settings": {
+    "shader": {
+      "label": "Shader",
+      "mono": "Schwarz & Weiß",
+      "glacier": "Gletscher",
+      "aurora": "Polarlicht",
+      "amethyst": "Amethyst",
+      "ember": "Glut",
+      "stage": "Bühnenlicht"
+    },
     "speed": {
       "label": "Animationsgeschwindigkeit",
       "description": "Bei 0× bleibt das aktuelle Hintergrundbild stehen."

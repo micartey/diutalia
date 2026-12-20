@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import qs.Commons
 import qs.Widgets
+import "Presets.js" as Presets
 
 ColumnLayout {
   id: root
@@ -9,6 +10,7 @@ ColumnLayout {
   property var pluginApi: null
   readonly property var cfg: pluginApi?.pluginSettings || ({})
   readonly property var defaults: pluginApi?.manifest?.metadata?.defaultSettings || ({})
+  property string editShader: Presets.normalize(cfg.shader ?? defaults.shader ?? "mono")
   property real editSpeed: cfg.speed ?? defaults.speed ?? 1
   property real editBrightness: cfg.brightness ?? defaults.brightness ?? 1
   property real editZoom: cfg.zoom ?? defaults.zoom ?? 1
@@ -20,9 +22,18 @@ ColumnLayout {
     // Keep the preview independent of the popup's scrollbar and available width.
     implicitWidth: 320 * Style.uiScaleRatio
     implicitHeight: 180 * Style.uiScaleRatio
+    shaderPreset: root.editShader
     speed: root.editSpeed
     brightness: root.editBrightness
     zoom: root.editZoom
+  }
+
+  NComboBox {
+    Layout.fillWidth: true
+    label: pluginApi?.tr("settings.shader.label")
+    model: Presets.keys.map(key => ({ "key": key, "name": root.pluginApi?.tr("settings.shader." + key) }))
+    currentKey: root.editShader
+    onSelected: key => root.editShader = key
   }
 
   NValueSlider {
@@ -62,6 +73,7 @@ ColumnLayout {
   function saveSettings() {
     if (!pluginApi)
       return;
+    pluginApi.pluginSettings.shader = editShader;
     pluginApi.pluginSettings.speed = editSpeed;
     pluginApi.pluginSettings.brightness = editBrightness;
     pluginApi.pluginSettings.zoom = editZoom;

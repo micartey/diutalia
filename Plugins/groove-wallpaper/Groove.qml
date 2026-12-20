@@ -1,15 +1,21 @@
 import QtQuick
+import "Presets.js" as Presets
 
 ShaderEffect {
   id: groove
 
+  property string shaderPreset: "mono"
+  readonly property var tones: Presets.colors[Presets.normalize(shaderPreset)]
+  readonly property color shadowColor: tones?.[0] ?? "black"
+  readonly property color reflectionColor: tones?.[1] ?? "gray"
+  readonly property color rimColor: tones?.[2] ?? "white"
   property real speed: 1
   property real brightness: 1
   property real zoom: 1
   property real phase: 0
   readonly property real aspect: width / Math.max(1, height)
 
-  fragmentShader: Qt.resolvedUrl("shaders/groove.frag.qsb")
+  fragmentShader: Qt.resolvedUrl(tones ? "shaders/groove-color.frag.qsb" : "shaders/groove.frag.qsb")
 
   Timer {
     interval: 33

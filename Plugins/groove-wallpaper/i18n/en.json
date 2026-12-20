@@ -1,5 +1,14 @@
 {
   "settings": {
+    "shader": {
+      "label": "Shader",
+      "mono": "Black & White",
+      "glacier": "Glacier",
+      "aurora": "Aurora",
+      "amethyst": "Amethyst",
+      "ember": "Ember",
+      "stage": "Stage Lights"
+    },
     "speed": {
       "label": "Animation speed",
       "description": "Set to 0× to freeze the wallpaper on the current frame."

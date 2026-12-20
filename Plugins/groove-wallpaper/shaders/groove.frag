@@ -9,6 +9,11 @@ layout(std140, binding = 0) uniform buf {
     float phase;
     float brightness;
     float zoom;
+#ifdef GROOVE_COLOR
+    vec4 shadowColor;
+    vec4 reflectionColor;
+    vec4 rimColor;
+#endif
 } ubuf;
 
 float glow(float d) {
@@ -70,6 +75,19 @@ void main() {
 
     // Static grain breaks up banding without temporal noise.
     float grain = fract(52.982 * fract(dot(gl_FragCoord.xy, vec2(0.06711, 0.00584))));
+#ifdef GROOVE_COLOR
+    // Let the two sides catch different lights, with a third hue along the creases.
+    float angle = 0.5 + 0.5 * sin(4.0 * x + 5.0 * y + 3.0 * t);
+    vec3 surface = mix(ubuf.shadowColor.rgb, ubuf.reflectionColor.rgb, facing);
+    float rim = glow(pool * 8.0) + glow(base * 0.28) + glow(crest * 0.28);
+    vec3 tint = mix(surface, ubuf.rimColor.rgb, min(1.0, rim * (0.45 + 0.55 * angle)));
+    vec3 color = tint * (1.0 - exp2(-5.0 * light));
+    color = mix(color, ubuf.rimColor.rgb, 0.45 * smoothstep(0.25, 0.7, light));
+    color = mix(color, vec3(1.0), smoothstep(0.52, 1.08, light));
+    color = color * ubuf.brightness + (grain - 0.5) * 0.012;
+    fragColor = vec4(clamp(color, 0.0, 1.0), 1.0) * ubuf.qt_Opacity;
+#else
     light = light * ubuf.brightness + (grain - 0.5) * 0.012;
     fragColor = vec4(vec3(clamp(light, 0.0, 1.0)), 1.0) * ubuf.qt_Opacity;
+#endif
 }
