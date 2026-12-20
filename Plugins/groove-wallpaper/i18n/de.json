@@ -1,0 +1,10 @@
+{
+  "settings": {
+    "speed": {
+      "label": "Animationsgeschwindigkeit",
+      "description": "Bei 0× bleibt das aktuelle Hintergrundbild stehen."
+    },
+    "brightness": { "label": "Helligkeit" },
+    "zoom": { "label": "Zoom" }
+  }
+}

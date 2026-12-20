@@ -26,7 +26,7 @@ Variants {
       property bool isStartupTransition: true
       property bool wallpaperReady: false
 
-      visible: wallpaperReady
+      visible: wallpaperReady || WallpaperService.pluginWallpaper !== null
 
       readonly property real edgeSmoothness: Settings.data.wallpaper.transitionEdgeSmoothness
       readonly property var allTransitions: WallpaperService.allTransitions
@@ -214,6 +214,9 @@ Variants {
         }
 
         sourceComponent: {
+          if (WallpaperService.pluginWallpaper)
+            return WallpaperService.pluginWallpaper;
+
           switch (transitionType) {
           case "wipe":
             return wipeShaderComponent;

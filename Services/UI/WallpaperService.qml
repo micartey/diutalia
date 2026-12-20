@@ -41,6 +41,8 @@ Singleton {
   readonly property bool scanning: (scanningCount > 0)
   readonly property string diutaliaDefaultWallpaper: Quickshell.shellDir + "/Assets/Wallpaper/diutalia.png"
   property string defaultWallpaper: diutaliaDefaultWallpaper
+  // Instantiated per output in place of the image transition shader.
+  property Component pluginWallpaper: null
 
   // Signals for reactive UI updates
   signal wallpaperChanged(string screenName, string path)

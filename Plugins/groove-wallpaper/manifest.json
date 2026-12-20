@@ -1,0 +1,23 @@
+{
+  "id": "groove-wallpaper",
+  "name": "Groove Wallpaper",
+  "version": "1.0.0",
+  "minDiutaliaVersion": "4.7.7",
+  "author": "Diutalia Contributors",
+  "license": "MIT",
+  "repository": "https://github.com/micartey/diutalia",
+  "description": "Animated liquid folds with cobalt shadows, molten reds and iridescent highlights.",
+  "tags": ["Desktop"],
+  "entryPoints": {
+    "main": "Main.qml",
+    "settings": "Settings.qml"
+  },
+  "dependencies": { "plugins": [] },
+  "metadata": {
+    "defaultSettings": {
+      "speed": 1,
+      "brightness": 1,
+      "zoom": 1
+    }
+  }
+}

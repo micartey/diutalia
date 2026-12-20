@@ -1,0 +1,10 @@
+{
+  "settings": {
+    "speed": {
+      "label": "Animation speed",
+      "description": "Set to 0× to freeze the wallpaper on the current frame."
+    },
+    "brightness": { "label": "Brightness" },
+    "zoom": { "label": "Zoom" }
+  }
+}
