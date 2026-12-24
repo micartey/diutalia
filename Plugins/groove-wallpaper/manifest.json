@@ -20,7 +20,7 @@
       "brightness": 1,
       "zoom": 1,
       "pauseWhenCovered": false,
-      "halfResolutionWhenBlurred": false
+      "resolution": 100
     }
   }
 }

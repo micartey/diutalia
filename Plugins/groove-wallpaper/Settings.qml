@@ -15,7 +15,7 @@ ColumnLayout {
   property real editBrightness: cfg.brightness ?? defaults.brightness ?? 1
   property real editZoom: cfg.zoom ?? defaults.zoom ?? 1
   property bool editPauseWhenCovered: cfg.pauseWhenCovered ?? defaults.pauseWhenCovered ?? false
-  property bool editHalfResolutionWhenBlurred: cfg.halfResolutionWhenBlurred ?? defaults.halfResolutionWhenBlurred ?? false
+  property real editResolution: (cfg.halfResolutionWhenBlurred ? 50 : cfg.resolution) ?? defaults.resolution ?? 100
 
   spacing: Style.marginL
 
@@ -79,11 +79,16 @@ ColumnLayout {
     onToggled: checked => root.editPauseWhenCovered = checked
   }
 
-  NToggle {
-    label: pluginApi?.tr("settings.halfResolutionWhenBlurred.label")
-    description: pluginApi?.tr("settings.halfResolutionWhenBlurred.description")
-    checked: root.editHalfResolutionWhenBlurred
-    onToggled: checked => root.editHalfResolutionWhenBlurred = checked
+  NValueSlider {
+    Layout.fillWidth: true
+    label: pluginApi?.tr("settings.resolution.label")
+    description: pluginApi?.tr("settings.resolution.description")
+    from: 10
+    to: 100
+    stepSize: 5
+    value: root.editResolution
+    text: Math.round(root.editResolution) + "%"
+    onMoved: value => root.editResolution = value
   }
 
   function saveSettings() {
@@ -94,7 +99,9 @@ ColumnLayout {
     pluginApi.pluginSettings.brightness = editBrightness;
     pluginApi.pluginSettings.zoom = editZoom;
     pluginApi.pluginSettings.pauseWhenCovered = editPauseWhenCovered;
-    pluginApi.pluginSettings.halfResolutionWhenBlurred = editHalfResolutionWhenBlurred;
+    pluginApi.pluginSettings.resolution = editResolution;
+    delete pluginApi.pluginSettings.blurredResolution;
+    delete pluginApi.pluginSettings.halfResolutionWhenBlurred;
     pluginApi.saveSettings();
   }
 }

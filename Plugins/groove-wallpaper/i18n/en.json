@@ -19,9 +19,9 @@
       "label": "Pause when covered",
       "description": "Pause each monitor independently when windows cover most of its desktop."
     },
-    "halfResolutionWhenBlurred": {
-      "label": "Half resolution with blur",
-      "description": "Render a quarter of the shader pixels when desktop blur is on."
+    "resolution": {
+      "label": "Render resolution",
+      "description": "Scale the shader's width and height on the desktop. At 50% it renders a quarter of the pixels."
     }
   }
 }

@@ -19,9 +19,9 @@
       "label": "Bei verdecktem Desktop pausieren",
       "description": "Die Animation pausiert für jeden Monitor einzeln, wenn Fenster den Desktop größtenteils verdecken."
     },
-    "halfResolutionWhenBlurred": {
-      "label": "Halbe Auflösung bei Unschärfe",
-      "description": "Bei aktiviertem Weichzeichner berechnet der Shader nur ein Viertel der Pixel."
+    "resolution": {
+      "label": "Renderauflösung",
+      "description": "Skaliert Breite und Höhe des Shaders auf dem Desktop. Bei 50 % berechnet er nur ein Viertel der Pixel."
     }
   }
 }

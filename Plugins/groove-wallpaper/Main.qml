@@ -29,7 +29,8 @@ Item {
     id: wallpaper
 
     Groove {
-      readonly property bool halfResolutionWhenBlurred: plugin.cfg.halfResolutionWhenBlurred ?? plugin.defaults.halfResolutionWhenBlurred ?? false
+      // Older configs stored a half-resolution toggle; saving the settings removes it.
+      readonly property real resolutionScale: Math.max(10, Math.min(100, (plugin.cfg.halfResolutionWhenBlurred ? 50 : plugin.cfg.resolution) ?? plugin.defaults.resolution ?? 100)) / 100
       readonly property bool covered: {
         if (!plugin.pauseWhenCovered || CompositorService.overviewActive)
           return false;

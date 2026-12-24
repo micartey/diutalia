@@ -205,16 +205,19 @@ Variants {
         anchors.fill: parent
         active: true
 
-        // Reuse the blur layer's render target instead of adding another pass.
-        readonly property bool halfResolution: layer.enabled && !!item?.halfResolutionWhenBlurred
-        layer.enabled: Settings.data.wallpaper.desktopBlur > 0 && !PowerProfileService.diutaliaPerformanceMode
-        layer.textureSize: halfResolution ? Qt.size(Math.ceil(width * Screen.devicePixelRatio / 2), Math.ceil(height * Screen.devicePixelRatio / 2)) : Qt.size(0, 0)
-        layer.smooth: halfResolution
-        layer.effect: MultiEffect {
+        // Blur and plugin resolution scaling share one layer render target.
+        readonly property bool blurred: Settings.data.wallpaper.desktopBlur > 0 && !PowerProfileService.diutaliaPerformanceMode
+        readonly property real resolutionScale: Math.max(0.1, Math.min(1, item?.resolutionScale ?? 1))
+        readonly property bool reducedResolution: resolutionScale < 1
+        property Component blurEffect: MultiEffect {
           blurEnabled: true
           blur: Settings.data.wallpaper.desktopBlur
           blurMax: 48
         }
+        layer.enabled: blurred || reducedResolution
+        layer.textureSize: reducedResolution ? Qt.size(Math.ceil(width * Screen.devicePixelRatio * resolutionScale), Math.ceil(height * Screen.devicePixelRatio * resolutionScale)) : Qt.size(0, 0)
+        layer.smooth: reducedResolution
+        layer.effect: blurred ? blurEffect : null
 
         sourceComponent: {
           if (WallpaperService.pluginWallpaper)

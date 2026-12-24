@@ -25,15 +25,16 @@ supplies colors for wallpaper-based themes.
 
 ## Optional GPU savings
 
-Both settings are off by default and apply only to the desktop.
+Both settings default to full quality and apply only to the desktop.
 
 - **Pause when covered** freezes each monitor independently and resumes from
   the same frame. On Hyprland, visible window bounds must cover at least 80%
   of that monitor, allowing for tiling gaps and bars. Overlaps count once.
   Other compositors use fullscreen or maximized windows reported by Wayland.
-- **Half resolution with blur** halves both dimensions of the shader texture
-  before desktop blur, shading 75% fewer pixels. Output stays full size.
-  Turning off desktop blur restores native resolution automatically.
+- **Render resolution** scales both dimensions of the shader texture from
+  100% (native) down to 10%, then stretches it to full size. Pixel cost falls
+  with the square: 50% shades 75% fewer pixels. With desktop blur on, the
+  scaled texture feeds the blur directly, so low values cost no extra pass.
 
 ## Shader
 
