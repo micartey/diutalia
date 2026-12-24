@@ -7,7 +7,13 @@
       "aurora": "Polarlicht",
       "amethyst": "Amethyst",
       "ember": "Glut",
-      "stage": "Bühnenlicht"
+      "stage": "Bühnenlicht",
+      "catppuccin": "Catppuccin",
+      "dracula": "Dracula",
+      "nord": "Nord",
+      "gruvbox": "Gruvbox",
+      "rosePine": "Rosé Pine",
+      "everforest": "Everforest"
     },
     "speed": {
       "label": "Animationsgeschwindigkeit",

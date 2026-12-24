@@ -11,7 +11,9 @@ The GPU generates every frame without an input image or video.
 2. Enable **Groove Wallpaper** in **Settings → Plugins**.
 3. Open its settings and use **Shader** to preview Black & White (default),
    Glacier (blue and cyan), Aurora (violet and mint), Amethyst (purple and
-   rose), Ember (crimson and gold) or Stage Lights (cobalt, red and pink).
+   rose), Ember (crimson and gold), Stage Lights (cobalt, red and pink), or
+   palettes inspired by Catppuccin, Dracula, Nord, Gruvbox, Rosé Pine and
+   Everforest.
 4. Adjust speed, brightness and zoom. Click **Apply** to save the selection
    for all monitors. Set speed to **0×** to hold the current desktop frame.
 

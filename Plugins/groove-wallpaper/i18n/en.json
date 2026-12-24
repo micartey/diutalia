@@ -7,7 +7,13 @@
       "aurora": "Aurora",
       "amethyst": "Amethyst",
       "ember": "Ember",
-      "stage": "Stage Lights"
+      "stage": "Stage Lights",
+      "catppuccin": "Catppuccin",
+      "dracula": "Dracula",
+      "nord": "Nord",
+      "gruvbox": "Gruvbox",
+      "rosePine": "Rosé Pine",
+      "everforest": "Everforest"
     },
     "speed": {
       "label": "Animation speed",
