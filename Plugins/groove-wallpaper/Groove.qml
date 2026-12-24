@@ -1,11 +1,13 @@
 import QtQuick
+import qs.Commons
 import "Presets.js" as Presets
 
 ShaderEffect {
   id: groove
 
   property string shaderPreset: "mono"
-  readonly property var tones: Presets.colors[Presets.normalize(shaderPreset)]
+  readonly property string preset: Presets.normalize(shaderPreset)
+  readonly property var tones: preset === "theme" ? [Presets.deepen(Color.mTertiary), Color.mPrimary, Color.mSecondary] : Presets.colors[preset]
   readonly property color shadowColor: tones?.[0] ?? "black"
   readonly property color reflectionColor: tones?.[1] ?? "gray"
   readonly property color rimColor: tones?.[2] ?? "white"

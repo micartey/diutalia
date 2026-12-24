@@ -3,6 +3,7 @@
     "shader": {
       "label": "Shader",
       "mono": "Black & White",
+      "theme": "Current theme",
       "glacier": "Glacier",
       "aurora": "Aurora",
       "amethyst": "Amethyst",

@@ -17,8 +17,15 @@ const colors = {
   everforest: ["#24402e", "#83c092", "#dbbc7f"]
 };
 
-const keys = Object.keys(colors);
+// "theme" follows the active color scheme, so Groove.qml resolves its colors at runtime.
+const keys = ["theme"].concat(Object.keys(colors));
 
 function normalize(key) {
   return keys.includes(key) ? key : "mono";
+}
+
+// Darken an accent but keep its hue saturated, matching the hand-picked shadows above.
+function deepen(color) {
+  const saturation = color.hsvSaturation < 0.1 ? color.hsvSaturation : Math.max(0.55, color.hsvSaturation);
+  return Qt.hsva(Math.max(0, color.hsvHue), saturation, 0.42, 1);
 }

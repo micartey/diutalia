@@ -9,8 +9,9 @@ The GPU generates every frame without an input image or video.
 
 1. Restart Diutalia from this build with wallpaper enabled.
 2. Enable **Groove Wallpaper** in **Settings → Plugins**.
-3. Open its settings and use **Shader** to preview Black & White (default),
-   Glacier (blue and cyan), Aurora (violet and mint), Amethyst (purple and
+3. Open its settings and use **Shader** to preview Current theme (follows the
+   active color scheme, including wallpaper-generated colors), Black & White
+   (default), Glacier (blue and cyan), Aurora (violet and mint), Amethyst (purple and
    rose), Ember (crimson and gold), Stage Lights (cobalt, red and pink), or
    palettes inspired by Catppuccin, Dracula, Nord, Gruvbox, Rosé Pine and
    Everforest.
