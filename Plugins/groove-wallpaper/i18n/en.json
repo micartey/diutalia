@@ -28,7 +28,7 @@
     },
     "resolution": {
       "label": "Render resolution",
-      "description": "Scale the shader's width and height on the desktop. At 50% it renders a quarter of the pixels."
+      "description": "Scale the shader's width and height on the desktop and lock screen. At 50% it renders a quarter of the pixels."
     }
   }
 }

@@ -19,16 +19,19 @@ The GPU generates every frame without an input image or video.
    for all monitors. Set speed to **0×** to hold the current desktop frame.
 
 Groove renders in Diutalia's wallpaper layer, behind desktop widgets, on each
-monitor. The composition rotates for portrait displays. At 1× speed the loop
-lasts three minutes. Animation pauses while locked or in performance mode.
-For sharp highlights like the preview, set desktop wallpaper blur to zero.
+monitor, and replaces the static image on the lock screen. The composition
+rotates for portrait displays. At 1× speed the loop lasts three minutes.
+While locked, only the lock screen animates; the hidden desktop pauses.
+Performance mode pauses both. For sharp highlights like the preview, set
+desktop and lock screen blur to zero.
 
 Disabling Groove restores Diutalia's selected wallpaper. That selection still
 supplies colors for wallpaper-based themes.
 
 ## Optional GPU savings
 
-Both settings default to full quality and apply only to the desktop.
+Both settings default to full quality. Render resolution also applies to the
+lock screen; pause when covered applies only to the desktop.
 
 - **Pause when covered** freezes each monitor independently and resumes from
   the same frame. On Hyprland, visible window bounds must cover at least 80%

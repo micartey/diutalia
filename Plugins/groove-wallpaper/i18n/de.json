@@ -28,7 +28,7 @@
     },
     "resolution": {
       "label": "Renderauflösung",
-      "description": "Skaliert Breite und Höhe des Shaders auf dem Desktop. Bei 50 % berechnet er nur ein Viertel der Pixel."
+      "description": "Skaliert Breite und Höhe des Shaders auf Desktop und Sperrbildschirm. Bei 50 % berechnet er nur ein Viertel der Pixel."
     }
   }
 }
