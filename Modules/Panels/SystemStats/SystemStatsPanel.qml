@@ -144,7 +144,7 @@ SmartPanel {
         }
       }
 
-      // GPU usage card, available when nvtop returns a valid snapshot
+      // GPU usage card, available when nvtop or the sysfs fallback returns a valid reading
       NBox {
         Layout.fillWidth: true
         Layout.preferredHeight: panelContent.cardHeight

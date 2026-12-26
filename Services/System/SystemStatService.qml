@@ -440,6 +440,8 @@ Singleton {
   }
 
   // Headless nvtop provides a consistent utilization source across GPU vendors.
+  // nvtop queries NVML, which wakes NVIDIA dGPUs from D3cold, so it is opt-in via
+  // enableDgpuMonitoring; otherwise only the sysfs busy counters are read.
   Timer {
     id: gpuUsageTimer
     interval: root.gpuIntervalMs
@@ -447,6 +449,10 @@ Singleton {
     running: root.shouldRun
     triggeredOnStart: true
     onTriggered: {
+      if (!Settings.data.systemMonitor.enableDgpuMonitoring) {
+        root.startGpuUsageFallback();
+        return;
+      }
       if (!gpuUsageProcess.running)
         gpuUsageProcess.running = true;
     }
